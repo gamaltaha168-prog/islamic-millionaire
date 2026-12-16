@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسابقة المليون الإسلامية الشاملة</title>
+   <link rel="stylesheet" href="style.css">
+  
+<body>
+
+  <div class="game-wrapper">
+    <div class="main-panel">
+      <div class="top-bar">
+        <div class="title-area">
+          <div class="game-title">مسابقة المليون الإسلامية الشاملة</div>
+          <div class="badges-row">
+            <span class="category-badge" id="category-badge">التصنيف: جاري التحميل</span>
+            <span class="highscore-badge" id="highscore-badge">🏆 أعلى رصيد: 0 نقطة</span>
+          </div>
+        </div>
+
+        <div class="top-controls">
+          <button class="sound-btn" id="btn-sound" onclick="toggleSound()">🔊 الصوت: مفعل</button>
+          <div class="timer-container">
+            <span class="timer-label">الوقت المتبقي:</span>
+            <span class="timer-value" id="timer-display">30</span>
+            <span class="timer-label">ث</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timer-bar-bg">
+        <div class="timer-bar-fill" id="timer-bar"></div>
+      </div>
+
+      <div class="lifelines">
+        <button class="lifeline-btn" id="btn-5050" onclick="useFiftyFifty()">حذف إجابتين (50:50)</button>
+        <button class="lifeline-btn" id="btn-audience" onclick="useAudience()">رأي الجمهور</button>
+        <button class="lifeline-btn" id="btn-skip" onclick="useSkip()">تغيير السؤال</button>
+        <button class="lifeline-btn" id="btn-time" onclick="useExtraTime()">+20 ثانية إضافية</button>
+      </div>
+
+      <div class="status-banner" id="status-banner">
+        أجب قبل انتهاء الوقت للانتقال إلى المستوى التالي!
+      </div>
+
+      <div class="question-box" id="question-text">
+        جاري تحميل السؤال...
+      </div>
+
+      <div class="options-grid" id="options-container"></div>
+
+      <div class="explanation-box" id="explanation-box">
+        <span class="explanation-title">فائدة وشرح مختصر:</span>
+        <span id="explanation-text"></span>
+      </div>
+
+      <div class="controls-bar">
+        <button class="action-btn secondary" id="btn-withdraw" onclick="withdrawGame()">الانسحاب بالرصيد الحالي</button>
+        <button class="action-btn next-btn" id="btn-next" onclick="proceedNext()">السؤال التالي ⬅</button>
+        <button class="action-btn" onclick="restartGame()">إعادة اللعبة</button>
+      </div>
+    </div>
+
+    <div class="ladder-panel">
+      <div class="ladder-title">سلم الجوائز</div>
+      <ul class="ladder-list" id="ladder-list"></ul>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="end-modal">
+    <div class="modal-card">
+      <h2 id="modal-title">انتهت اللعبة</h2>
+      <p id="modal-message"></p>
+      <button class="action-btn" onclick="restartGame()">العب مرة أخرى (بأسئلة جديدة)</button>
+    </div>
+  </div>
+  <script src="index.js"></script>
+</body>
